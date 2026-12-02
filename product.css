@@ -1,0 +1,436 @@
+﻿:root {
+  --bg: #e7e1da;
+  --paper: #f7f4ef;
+  --ink: #151515;
+  --muted: #5e5a55;
+  --line: rgba(21, 21, 21, 0.11);
+  --shadow: 0 10px 28px rgba(21, 21, 21, 0.06);
+  --max: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "DM Sans", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+body.kids-detail {
+  --bg: #fcfaf5;
+  --paper: #f3f0e8;
+  --ink: #373a35;
+  --muted: #65665e;
+  --line: #dedfd5;
+  --shadow: none;
+  background: linear-gradient(180deg, #fffdf8, var(--bg));
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.product-header,
+.product-page {
+  width: min(calc(100% - 32px), var(--max));
+  margin: 0 auto;
+}
+
+.product-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.kids-detail .product-header {
+  align-items: center;
+  padding-block: 28px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 500;
+  text-transform: none;
+}
+
+.kids-detail #brand-link {
+  color: #b94735;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+
+.kids-detail a:focus-visible {
+  outline: 2px solid #42658c;
+  outline-offset: 6px;
+}
+
+.product-page {
+  padding: 30px 0 56px;
+}
+
+.product-hero {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+figure {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.kids-detail figure {
+  border: 0;
+  border-radius: 6px;
+}
+
+.kids-detail figure img {
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  object-fit: cover;
+}
+
+.product-summary {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, rgba(21, 21, 21, 0.05) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(21, 21, 21, 0.05) 1px, transparent 1px),
+    #f4efe8;
+  background-size: 80px 80px;
+}
+
+.kids-detail .product-summary {
+  gap: 32px;
+  padding: 24px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.kids-detail .eyebrow {
+  color: #b94735;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 8ch;
+  margin-bottom: 18px;
+  font-size: 58px;
+  line-height: 0.95;
+}
+
+.kids-detail h1,
+.kids-detail h2 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.kids-detail h1 {
+  max-width: none;
+  font-size: clamp(36px, 4.5vw, 56px);
+  line-height: 1.06;
+}
+
+.kids-detail h2 {
+  font-size: 25px;
+}
+
+h2 {
+  margin-bottom: 14px;
+  font-size: 18px;
+}
+
+p,
+li {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.price-box {
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.kids-detail .price-box {
+  border-top: 1px solid var(--line);
+}
+
+.price-box span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.kids-detail .price-box span {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.price-box strong {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.kids-detail .price-box strong {
+  color: #42658c;
+  font-size: 36px;
+  font-weight: 500;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.product-gallery:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.sign-pricing:not([hidden]) {
+  margin-top: 40px;
+  padding: 28px;
+  background: #f4f1e8;
+  border-radius: 8px;
+}
+
+.sign-pricing table { width: 100%; border-collapse: collapse; text-align: left; }
+.sign-pricing th, .sign-pricing td { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.sign-pricing th { font-weight: 500; }
+.sign-pricing td, .sign-pricing thead th:last-child { text-align: right; }
+.sign-pricing p { margin: 16px 0 0; font-size: 12px; }
+[hidden] { display: none !important; }
+
+.product-gallery img {
+  aspect-ratio: 3 / 4;
+  height: auto;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.details-grid article,
+.quote-note {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(247, 244, 239, 0.75);
+}
+
+.kids-detail .details-grid article,
+.kids-detail .quote-note {
+  padding: 24px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.kids-detail .details-grid {
+  gap: 32px;
+  margin-top: 42px;
+}
+
+.kids-detail .quote-note {
+  font-size: 12px;
+}
+
+ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.quote-note {
+  margin-top: 24px;
+}
+
+.quote-note p {
+  max-width: 820px;
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .product-header,
+  .product-hero,
+  .details-grid {
+    display: block;
+  }
+
+  .product-header a + a {
+    display: block;
+    margin-top: 12px;
+  }
+
+  figure img {
+    min-height: 340px;
+  }
+
+  .product-summary,
+  .details-grid article + article {
+    margin-top: 12px;
+  }
+
+  h1 {
+    max-width: none;
+    font-size: 42px;
+  }
+
+  .kids-detail .product-summary {
+    padding: 24px 0;
+  }
+
+  .kids-detail .details-grid {
+    margin-top: 12px;
+  }
+}
+
+/* The sign page keeps its full price list next to the product at desktop sizes. */
+.sign-detail .product-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, .9fr);
+  gap: 18px 42px;
+  padding-top: 24px;
+}
+.sign-detail .product-hero { display: contents; }
+.sign-detail .product-hero > figure {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: stretch;
+  background: #f3eee7;
+}
+.sign-detail .product-hero > figure img {
+  width: 100%;
+  height: 100%;
+  max-height: 570px;
+  object-fit: contain;
+}
+.sign-detail .product-summary {
+  grid-column: 2;
+  grid-row: 1;
+  gap: 12px;
+  padding: 18px 22px;
+  border-radius: 12px;
+  background: radial-gradient(circle at 96% 5%, rgba(241, 183, 152, .22), transparent 39%), linear-gradient(120deg, #fffaf1, #faf9f2);
+}
+.sign-detail .product-summary,
+.sign-detail .sign-pricing,
+.sign-detail .product-gallery {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.sign-detail .product-summary::before,
+.sign-detail .sign-pricing::before,
+.sign-detail .product-gallery::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  z-index: -1;
+  pointer-events: none;
+  background: url("reference-images/kids-print-products-studio.png") center / cover no-repeat;
+  opacity: .11;
+  filter: blur(5px);
+}
+.sign-detail .sign-pricing::before { background-position: 75% center; opacity: .08; }
+.sign-detail .product-gallery::before { background-position: center 55%; opacity: .07; }
+.sign-detail .product-summary h1 { margin-bottom: 10px; font-size: clamp(34px, 3.2vw, 45px); }
+.sign-detail .product-summary p:last-child { margin-bottom: 0; font-size: 13px; }
+.sign-detail .price-box { padding-top: 12px; }
+.sign-detail .price-box strong { font-size: 27px; }
+.sign-detail .price-box span { margin-bottom: 5px; }
+.sign-detail .sign-pricing:not([hidden]) {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0;
+  padding: 20px 22px;
+  border-radius: 12px;
+  background: radial-gradient(circle at 100% 100%, rgba(154, 190, 207, .22), transparent 43%), linear-gradient(145deg, #f7f8ef, #fffaf4);
+}
+.sign-detail .sign-pricing h2 { margin-bottom: 8px; font-size: 23px; }
+.sign-detail .sign-pricing th, .sign-detail .sign-pricing td { padding: 8px 0; font-size: 13px; }
+.sign-detail .sign-pricing td { color: #42658c; font-weight: 500; }
+.sign-detail .sign-pricing p { margin-top: 10px; line-height: 1.5; }
+.sign-detail .product-gallery:not([hidden]) {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+  padding: 18px;
+  border-radius: 12px;
+  background: radial-gradient(circle at 6% 100%, rgba(234, 191, 145, .18), transparent 34%), #faf8f3;
+}
+.sign-detail .product-gallery img { aspect-ratio: 4 / 3; }
+@media (max-width: 900px) {
+  .sign-detail .product-page { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .sign-detail .product-hero { display: contents; }
+  .sign-detail .product-summary { margin: 0; }
+  .sign-detail .product-gallery:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .sign-detail .product-page { display: block; padding-top: 18px; }
+  .sign-detail .product-hero { display: flex; flex-direction: column; gap: 14px; }
+  .sign-detail .product-hero > figure img { max-height: 430px; height: auto; }
+  .sign-detail .product-summary { padding: 20px; }
+  .sign-detail .sign-pricing:not([hidden]) { margin-top: 14px; padding: 20px; }
+  .sign-detail .product-gallery:not([hidden]) { margin-top: 14px; padding: 12px; gap: 10px; }
+  .sign-detail .product-header { display: flex; align-items: center; }
+  .sign-detail .product-header a + a { margin-top: 0; }
+}
