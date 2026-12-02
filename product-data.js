@@ -2,7 +2,7 @@
 
 const kidsDefaults = {
   theme: "kids",
-  brand: "Sunny Sprout",
+  brand: "So Little Studio",
   homeHref: "index-kids.html",
   backHref: "index-kids.html#products",
   backLabel: "Back to Kids Products"
@@ -188,7 +188,7 @@ const isKidsRequest = params.get("from") === "kids";
 const fallbackKey = isKidsRequest ? "birthday-invitations" : "invitation-cards";
 const key = params.get("item") || fallbackKey;
 const product = products[key] || products[fallbackKey];
-const brand = isKidsRequest ? "Sunny Sprout" : product.brand || "Quiet Atelier";
+const brand = isKidsRequest ? "So Little Studio" : product.brand || "Quiet Atelier";
 
 if (product.sizePrices) {
   document.body.classList.add("sign-detail");
