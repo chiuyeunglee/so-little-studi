@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Poppins:wght@400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Nunito+Sans:opsz,wght@6..12,600;6..12,700;6..12,800;6..12,900&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="product.css" />
@@ -64,6 +64,59 @@
           <h2>Price Guide</h2>
           <ul id="product-prices"></ul>
         </article>
+      </section>
+
+      <section class="quote-builder" id="quote-builder" aria-labelledby="quote-builder-title">
+        <div class="quote-builder-head">
+          <div>
+            <p class="quote-kicker">Build your request</p>
+            <h2 id="quote-builder-title">Choose your print details.</h2>
+          </div>
+          <p>Select the material, size, and quantity. We will turn your choices into a ready-to-send email.</p>
+        </div>
+        <form id="quote-form">
+          <div class="quote-fields">
+            <label>
+              <span>Material</span>
+              <select id="quote-material" name="material" required></select>
+            </label>
+            <label>
+              <span>Size</span>
+              <select id="quote-size" name="size" required></select>
+            </label>
+            <label>
+              <span>Quantity</span>
+              <input id="quote-quantity" name="quantity" type="number" min="1" step="1" required />
+            </label>
+            <label id="custom-size-field" hidden>
+              <span>Custom size or details</span>
+              <input id="quote-custom-size" name="customSize" type="text" placeholder="Example: 30 x 40 in, custom shape" />
+            </label>
+          </div>
+          <div class="quote-contact">
+            <label>
+              <span>Your name</span>
+              <input id="quote-name" name="customerName" type="text" autocomplete="name" required />
+            </label>
+            <label>
+              <span>Your email</span>
+              <input id="quote-email" name="customerEmail" type="email" autocomplete="email" required />
+            </label>
+            <label class="quote-notes">
+              <span>Theme or notes <small>Optional</small></span>
+              <textarea id="quote-notes" name="notes" rows="4" placeholder="Party date, colors, name, theme, or anything else we should know"></textarea>
+            </label>
+          </div>
+          <div class="quote-summary" aria-live="polite">
+            <div>
+              <span>Estimated total</span>
+              <strong id="quote-total">—</strong>
+              <small id="quote-minimum"></small>
+            </div>
+            <button id="quote-submit" type="submit">Send request <span aria-hidden="true">&nearr;</span></button>
+          </div>
+          <p class="quote-help" id="quote-status" role="status" aria-live="polite">Your request will be sent directly to So Little Studio.</p>
+        </form>
       </section>
 
       <section class="quote-note">

@@ -17,6 +17,19 @@ const products = {
     images: ["reference-images/foam-board-green.png", "reference-images/foam-board-blue.png", "reference-images/foam-board-pink.png", "reference-images/party-sign-princess.png", "reference-images/party-sign-dinosaur.png"],
     description: "Personalized party signs in regular rectangular sizes or custom cut shapes.",
     startingPrice: "From $5 each",
+    enquiryEmail: "sosostudio01@gmail.com",
+    quote: {
+      minimumQuantity: 1,
+      materials: ["Printed foam board"],
+      sizes: [
+        { label: "8.5 x 11 in", price: 5 },
+        { label: "18 x 24 in", price: 12 },
+        { label: "24 x 36 in", price: 24 },
+        { label: "36 x 48 in", price: 48 },
+        { label: "48 x 96 in", price: 96 },
+        { label: "Custom cut shape or size", price: null }
+      ]
+    },
     sizes: ["Regular: 8.5 x 11 in", "Regular: 18 x 24 in", "Regular: 24 x 36 in", "Regular: 36 x 48 in", "Regular: 48 x 96 in", "Cut shape: custom dimensions"],
     sizePrices: [["Regular - 8.5 x 11 in", "$5 each"], ["Regular - 18 x 24 in", "$12 each"], ["Regular - 24 x 36 in", "$24 each"], ["Regular - 36 x 48 in", "$48 each"], ["Regular - 48 x 96 in", "$96 each"], ["Cut shape - custom size", "Special enquiry"]],
     materials: ["Printed foam board", "Freestanding support options available on request"],
@@ -30,8 +43,18 @@ const products = {
     images: ["reference-images/invitation-dinosaur-no-envelope.png", "reference-images/invitation-woodland-no-envelope.png"],
     description: "Custom party invitations featuring your child's favorite theme, colors, and details.",
     startingPrice: "From $2 / set",
+    enquiryEmail: "sosostudio01@gmail.com",
+    quote: {
+      minimumQuantity: 1,
+      materials: ["14pt text cardstock"],
+      sizes: [
+        { label: "4 x 6 in", price: 2 },
+        { label: "8.5 x 11 in", price: 4 },
+        { label: "Special material or bulk order", price: null }
+      ]
+    },
     sizes: ["4 x 6 in", "8.5 x 11 in"],
-    materials: ["14pt semi-gloss"],
+    materials: ["14pt text cardstock"],
     prices: ["4 x 6 in: $2 / set with envelope", "8.5 x 11 in: $4 / set with envelope"]
   },
   "party-signs": {
@@ -50,9 +73,26 @@ const products = {
     title: "Customized Stickers",
     category: "Kids Labels",
     image: "reference-images/customized-stickers-round-square.png",
-    images: ["reference-images/customized-stickers-heart.png"],
+    images: [
+      "reference-images/customized-stickers-heart.png",
+      "reference-images/customized-stickers-excavator.png",
+      "reference-images/customized-stickers-princess.png"
+    ],
     description: "Personalized sticker sheets for lunchboxes, water bottles, folders, books, party favors, and classroom supplies.",
     startingPrice: "From $0.25 each",
+    enquiryEmail: "sosostudio01@gmail.com",
+    priceEnquiryLabel: "Larger sizes or bulk orders: on request",
+    enquirySubject: "Customized Sticker enquiry",
+    enquiryBody: "Hello So Little Studio,\n\nI would like a quote for customized stickers.\n\nSticker size:\nShape:\nQuantity:\nTheme or design:\n\nThank you!",
+    quote: {
+      minimumQuantity: 20,
+      materials: ["Matte sticker paper", "Gloss sticker paper", "Water-resistant vinyl", "Clear label stock"],
+      sizes: [
+        { label: "Up to 2 in", price: 0.25 },
+        { label: "3 to 4 in", price: 0.35 },
+        { label: "Larger or custom size", price: null }
+      ]
+    },
     sizes: ["Up to 2 in", "3 to 4 in", "Variety of shapes"],
     materials: ["Matte sticker paper", "Gloss sticker paper", "Water-resistant vinyl", "Clear label stock"],
     prices: ["Up to 2 in: $0.25 each (20-piece minimum)", "3 to 4 in: $0.35 each (20-piece minimum)", "Larger sizes or bulk orders: on request"]
@@ -75,10 +115,24 @@ const products = {
     image: "reference-images/kids-posters-woodland.png",
     images: ["reference-images/kids-posters-rainbow.png"],
     description: "Playful large-format posters for children's bedrooms and playrooms.",
-    startingPrice: "Request a quote",
-    sizes: ["24 x 36 in", "Other sizes on request"],
-    materials: ["Matte poster paper", "Premium art paper", "Mounted poster board", "Laminated classroom poster"],
-    prices: ["Quoted based on size, material and quantity"]
+    startingPrice: "From $9 each",
+    enquiryEmail: "sosostudio01@gmail.com",
+    priceEnquiryLabel: "Custom sizes: special enquiry",
+    enquirySubject: "Custom Kids Poster enquiry",
+    enquiryBody: "Hello So Little Studio,\n\nI would like a quote for a custom-size kids poster.\n\nPoster size:\nQuantity:\nFinish (matte or gloss):\nTheme or design:\n\nThank you!",
+    quote: {
+      minimumQuantity: 1,
+      materials: ["Matte", "Gloss"],
+      sizes: [
+        { label: "18 x 24 in", price: 9 },
+        { label: "24 x 36 in", price: 18 },
+        { label: "36 x 48 in", price: 36 },
+        { label: "Custom size", price: null }
+      ]
+    },
+    sizes: ["18 x 24 in", "24 x 36 in", "36 x 48 in", "Custom sizes available"],
+    materials: ["Matte", "Gloss"],
+    prices: ["18 x 24 in: $9 each", "24 x 36 in: $18 each", "36 x 48 in: $36 each", "Custom sizes: special enquiry"]
   },
   "activity-sheets": {
     ...kidsDefaults,
@@ -201,7 +255,20 @@ if (product.sizePrices) {
       const value = document.createElement("td");
       label.scope = "row";
       label.textContent = size;
-      value.textContent = price;
+      if (price === "Special enquiry" && product.enquiryEmail) {
+        const subject = encodeURIComponent("Custom Party Sign Board enquiry");
+        const body = encodeURIComponent(
+          "Hello So Little Studio,\n\nI would like a quote for a custom cut-shape Party Sign Board.\n\nSize:\nQuantity:\nParty date:\nTheme or design:\n\nThank you!"
+        );
+        const link = document.createElement("a");
+        link.className = "enquiry-link";
+        link.href = `mailto:${product.enquiryEmail}?subject=${subject}&body=${body}`;
+        link.textContent = price;
+        link.setAttribute("aria-label", "Email So Little Studio for custom Party Sign Board pricing");
+        value.appendChild(link);
+      } else {
+        value.textContent = price;
+      }
       row.append(label, value);
       rows.appendChild(row);
     }
@@ -220,7 +287,15 @@ document.title = `${product.title} | ${brand}`;
 
 const brandLink = document.getElementById("brand-link");
 if (brandLink) {
-  brandLink.textContent = brand;
+  if (isKidsRequest) {
+    const logo = document.createElement("img");
+    logo.src = "reference-images/so-little-studio-logo.png";
+    logo.alt = "So Little Studio — Children's Print Products";
+    brandLink.replaceChildren(logo);
+    brandLink.setAttribute("aria-label", "So Little Studio home");
+  } else {
+    brandLink.textContent = brand;
+  }
   brandLink.href = isKidsRequest ? "index-kids.html" : product.homeHref || "index-runway.html";
 }
 
@@ -264,7 +339,18 @@ function fillList(id, items) {
   list.innerHTML = "";
   items.forEach((item) => {
     const li = document.createElement("li");
-    li.textContent = item;
+    if (id === "product-prices" && item === product.priceEnquiryLabel && product.enquiryEmail) {
+      const subject = encodeURIComponent(product.enquirySubject);
+      const body = encodeURIComponent(product.enquiryBody);
+      const link = document.createElement("a");
+      link.className = "enquiry-link";
+      link.href = `mailto:${product.enquiryEmail}?subject=${subject}&body=${body}`;
+      link.textContent = item;
+      link.setAttribute("aria-label", `Email So Little Studio about ${product.title} pricing`);
+      li.appendChild(link);
+    } else {
+      li.textContent = item;
+    }
     list.appendChild(li);
   });
 }
@@ -272,4 +358,125 @@ function fillList(id, items) {
 fillList("product-sizes", product.sizes);
 fillList("product-materials", product.materials);
 fillList("product-prices", product.prices);
+
+const quoteBuilder = document.getElementById("quote-builder");
+const quoteForm = document.getElementById("quote-form");
+
+if (!isKidsRequest || !product.quote) {
+  quoteBuilder.hidden = true;
+} else {
+  const materialSelect = document.getElementById("quote-material");
+  const sizeSelect = document.getElementById("quote-size");
+  const quantityInput = document.getElementById("quote-quantity");
+  const customSizeField = document.getElementById("custom-size-field");
+  const customSizeInput = document.getElementById("quote-custom-size");
+  const totalOutput = document.getElementById("quote-total");
+  const minimumOutput = document.getElementById("quote-minimum");
+  const minimumQuantity = product.quote.minimumQuantity || 1;
+
+  product.quote.materials.forEach((material) => {
+    const option = document.createElement("option");
+    option.value = material;
+    option.textContent = material;
+    materialSelect.appendChild(option);
+  });
+
+  product.quote.sizes.forEach((size, index) => {
+    const option = document.createElement("option");
+    option.value = String(index);
+    option.textContent = size.price === null ? `${size.label} - Request quote` : `${size.label} - $${size.price} each`;
+    sizeSelect.appendChild(option);
+  });
+
+  quantityInput.min = String(minimumQuantity);
+  quantityInput.value = String(minimumQuantity);
+
+  function selectedSize() {
+    return product.quote.sizes[Number(sizeSelect.value)];
+  }
+
+  function formatMoney(amount) {
+    return new Intl.NumberFormat("en-CA", {
+      style: "currency",
+      currency: "CAD"
+    }).format(amount);
+  }
+
+  function updateQuote() {
+    const size = selectedSize();
+    const quantity = Math.max(Number(quantityInput.value) || minimumQuantity, minimumQuantity);
+    const needsQuote = size.price === null;
+
+    customSizeField.hidden = !needsQuote;
+    customSizeInput.required = needsQuote;
+    totalOutput.textContent = needsQuote ? "Custom quote" : formatMoney(size.price * quantity);
+    minimumOutput.textContent = minimumQuantity > 1
+      ? `Minimum ${minimumQuantity} pieces`
+      : "Estimated before tax and delivery";
+  }
+
+  sizeSelect.addEventListener("change", updateQuote);
+  quantityInput.addEventListener("input", updateQuote);
+  updateQuote();
+
+  quoteForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!quoteForm.reportValidity()) return;
+
+    const size = selectedSize();
+    const quantity = Number(quantityInput.value);
+    const estimatedTotal = size.price === null ? "Custom quote requested" : formatMoney(size.price * quantity);
+    const sizeDescription = size.price === null
+      ? `${size.label}: ${customSizeInput.value.trim()}`
+      : size.label;
+    const customerName = document.getElementById("quote-name").value.trim();
+    const customerEmail = document.getElementById("quote-email").value.trim();
+    const notes = document.getElementById("quote-notes").value.trim() || "None provided";
+    const submitButton = document.getElementById("quote-submit");
+    const status = document.getElementById("quote-status");
+    const accessKey = "9b335a55-e7fe-4fa5-85c0-626ca7e6537b";
+
+    submitButton.disabled = true;
+    submitButton.firstChild.textContent = "Sending... ";
+    status.textContent = "Sending your request securely...";
+    status.className = "quote-help";
+
+    const payload = {
+      access_key: accessKey,
+      subject: `${product.title} request from ${customerName}`,
+      from_name: "So Little Studio Website",
+      product: product.title,
+      material: materialSelect.value,
+      size: sizeDescription,
+      quantity: String(quantity),
+      estimated_total: estimatedTotal,
+      customer_name: customerName,
+      email: customerEmail,
+      notes,
+      botcheck: ""
+    };
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || "Submission failed");
+
+      quoteForm.reset();
+      quantityInput.value = String(minimumQuantity);
+      updateQuote();
+      status.textContent = "Thank you! Your request has been sent. We will reply by email.";
+      status.className = "quote-help is-success";
+    } catch (error) {
+      status.textContent = "We could not send your request. Please check your connection and try again.";
+      status.className = "quote-help is-error";
+    } finally {
+      submitButton.disabled = false;
+      submitButton.firstChild.textContent = "Send request ";
+    }
+  });
+}
 
