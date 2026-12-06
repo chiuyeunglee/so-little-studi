@@ -405,3 +405,171 @@ h2 { font-size: clamp(36px, 4vw, 52px); line-height: 1; }
   .nav a:first-child { padding-left: 0; }
   h1 { font-size: 44px; }
 }
+
+/* Full-site order request */
+.little-worlds-title-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 4vw, 54px);
+  margin-bottom: 22px;
+}
+.little-worlds-title-row h2 { flex: 1 1 auto; margin-bottom: 0; }
+.order-here-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 148px;
+  min-height: 58px;
+  padding: 15px 20px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--brand-teal-deep);
+  background: var(--brand-coral);
+  box-shadow: 0 14px 30px rgba(17, 57, 54, .25);
+  font: 900 13px/1 "Nunito Sans", sans-serif;
+  cursor: pointer;
+  transition: transform .22s ease, background-color .22s ease;
+}
+.order-here-button span { margin-left: 8px; font-size: 18px; }
+.order-here-button:hover { transform: translateY(-3px); background: #f6aaa2; }
+.order-open { overflow: hidden; }
+.order-dialog {
+  width: min(980px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 28px;
+  color: var(--brand-teal-deep);
+  background: var(--brand-cream);
+  box-shadow: 0 32px 90px rgba(15, 50, 47, .36);
+}
+.order-dialog::backdrop { background: rgba(23, 57, 53, .66); backdrop-filter: blur(8px); }
+.order-shell { padding: 0 38px 34px; }
+.order-header {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 -38px 30px;
+  padding: 28px 38px;
+  color: var(--brand-cream);
+  background: var(--brand-teal);
+}
+.order-header p { margin-bottom: 6px; color: var(--brand-coral); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.order-header h2 { color: var(--brand-cream); font-size: clamp(29px, 4vw, 42px); }
+.order-close {
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255, 246, 235, .26);
+  border-radius: 50%;
+  color: var(--brand-cream);
+  background: transparent;
+  font-size: 29px;
+  line-height: 1;
+  cursor: pointer;
+}
+.order-products { margin: 0 0 28px; padding: 0; border: 0; }
+.order-products legend,
+.order-fields label > span,
+.order-contact label > span {
+  display: block;
+  margin-bottom: 9px;
+  font: 800 11px/1.2 "Nunito Sans", sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+#order-product-options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+#order-product-options label { position: relative; cursor: pointer; }
+#order-product-options input { position: absolute; opacity: 0; pointer-events: none; }
+#order-product-options span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--brand-paper);
+  font-size: 12px;
+  font-weight: 800;
+  text-align: center;
+  transition: border-color .2s ease, color .2s ease, background-color .2s ease;
+}
+#order-product-options input:checked + span { border-color: var(--brand-teal); color: var(--brand-cream); background: var(--brand-teal); }
+#order-product-options input:focus-visible + span { outline: 3px solid rgba(242, 140, 130, .5); outline-offset: 2px; }
+.order-fields { display: grid; grid-template-columns: 1.25fr 1.25fr .7fr; gap: 18px; }
+.order-contact { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.order-notes { grid-column: 1 / -1; }
+.order-fields select,
+.order-fields input,
+.order-contact input,
+.order-contact textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--brand-teal-deep);
+  background: #fffaf4;
+  font: 500 13px/1.4 "DM Sans", sans-serif;
+}
+.order-contact textarea { min-height: 105px; resize: vertical; }
+.order-fields select:focus,
+.order-fields input:focus,
+.order-contact input:focus,
+.order-contact textarea:focus { outline: 3px solid rgba(242, 140, 130, .28); border-color: var(--brand-coral); }
+.order-contact small { color: var(--muted); font-size: 9px; font-weight: 500; }
+.order-divider { display: flex; align-items: center; gap: 14px; margin: 34px 0 22px; color: var(--brand-coral); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.order-divider::after { flex: 1; height: 1px; background: var(--line); content: ""; }
+.order-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 28px;
+  padding: 22px 24px;
+  border-radius: 18px;
+  color: var(--brand-cream);
+  background: var(--brand-teal);
+}
+.order-footer > div { display: grid; gap: 3px; }
+.order-footer > div > span { color: rgba(255, 246, 235, .66); font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.order-footer strong { color: var(--brand-cream); font: 900 28px/1 "Nunito Sans", sans-serif; }
+.order-footer small { color: rgba(255, 246, 235, .68); font-size: 10px; }
+.order-footer button {
+  min-width: 190px;
+  min-height: 54px;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--brand-teal-deep);
+  background: var(--brand-coral);
+  font: 900 13px/1 "Nunito Sans", sans-serif;
+  cursor: pointer;
+}
+.order-footer button span { margin-left: 7px; font-size: 17px; }
+.order-footer button:disabled { cursor: wait; opacity: .7; }
+.order-status { margin: 12px 4px 0; color: var(--muted); font-size: 11px; }
+.order-status.is-success { color: #28734e; }
+.order-status.is-error { color: #a63e36; }
+@media (max-width: 960px) {
+  .little-worlds-title-row { align-items: flex-start; flex-direction: column; gap: 20px; }
+  .order-here-button { min-width: 154px; }
+  .order-fields { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 650px) {
+  .order-here-button { width: 100%; }
+  .order-dialog { width: calc(100% - 18px); max-height: calc(100dvh - 18px); border-radius: 20px; }
+  .order-shell { padding: 0 18px 22px; }
+  .order-header { margin-inline: -18px; padding: 22px 18px; }
+  .order-close { width: 40px; height: 40px; }
+  #order-product-options { grid-template-columns: 1fr 1fr; }
+  .order-fields, .order-contact { grid-template-columns: 1fr; }
+  .order-notes { grid-column: auto; }
+  .order-footer { align-items: stretch; flex-direction: column; }
+  .order-footer button { width: 100%; }
+}

@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Nunito+Sans:opsz,wght@6..12,600;6..12,700;6..12,800;6..12,900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles-kids.css" />
     <script src="kids-catalog.js" defer></script>
+    <script src="order-form.js" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#products">Skip to products</a>
@@ -72,7 +73,10 @@
         </figure>
         <div>
           <p class="section-label">Made for little moments</p>
-          <h2 id="little-worlds-title">Birthday joy, school-day magic, and small wins.</h2>
+          <div class="little-worlds-title-row">
+            <h2 id="little-worlds-title">Birthday joy, school-day magic, and small wins.</h2>
+            <button class="order-here-button" type="button" data-open-order>Order Here <span aria-hidden="true">&nearr;</span></button>
+          </div>
           <p>A little color can make a card, sign, label, or poster feel like something they want to keep. Start with an idea, then make it yours.</p>
           <ul>
             <li>Party paper and happy invites</li>
@@ -91,6 +95,36 @@
         </ol>
       </section>
     </main>
+    <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+      <div class="order-shell">
+        <header class="order-header">
+          <div><p>So Little Studio</p><h2 id="order-dialog-title">Build your print request.</h2></div>
+          <button class="order-close" type="button" data-close-order aria-label="Close order form">&times;</button>
+        </header>
+        <form id="order-form">
+          <fieldset class="order-products"><legend>1. Choose a product</legend><div id="order-product-options"></div></fieldset>
+          <div class="order-fields">
+            <label><span>2. Material</span><select id="order-material" required></select></label>
+            <label><span>3. Size</span><select id="order-size" required></select></label>
+            <label><span>4. Quantity</span><input id="order-quantity" type="number" min="1" step="1" required /></label>
+            <label id="order-custom-field" hidden><span>Custom size or request</span><input id="order-custom" type="text" placeholder="Size, shape, or special material" /></label>
+          </div>
+          <div class="order-divider"><span>Your details</span></div>
+          <div class="order-contact">
+            <label><span>Name</span><input id="order-name" type="text" autocomplete="name" required /></label>
+            <label><span>Email</span><input id="order-email" type="email" autocomplete="email" required /></label>
+            <label><span>Phone <small>Optional</small></span><input id="order-phone" type="tel" autocomplete="tel" /></label>
+            <label><span>Event date <small>Optional</small></span><input id="order-date" type="date" /></label>
+            <label class="order-notes"><span>Theme, wording, colors, or notes <small>Optional</small></span><textarea id="order-notes" rows="4" placeholder="Tell us what you would like to create"></textarea></label>
+          </div>
+          <footer class="order-footer">
+            <div><span>Estimated total</span><strong id="order-total">$2.00</strong><small id="order-minimum">Before tax and delivery</small></div>
+            <button id="order-submit" type="submit">Send Request <span aria-hidden="true">&nearr;</span></button>
+          </footer>
+          <p class="order-status" id="order-status" role="status" aria-live="polite">Your request will be sent directly to So Little Studio.</p>
+        </form>
+      </div>
+    </dialog>
     <footer class="site-footer"><span>So Little Studio</span><a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a></footer>
   </body>
 </html>
