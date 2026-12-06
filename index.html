@@ -115,7 +115,7 @@
             <label><span>Name</span><input id="order-name" type="text" autocomplete="name" required /></label>
             <label><span>Email</span><input id="order-email" type="email" autocomplete="email" required /></label>
             <label><span>Phone <small>Optional</small></span><input id="order-phone" type="tel" autocomplete="tel" /></label>
-            <label><span>Event date <small>Optional</small></span><input id="order-date" type="date" /></label>
+            <label><span>Event date <small>Optional</small></span><input id="order-date" type="text" inputmode="numeric" placeholder="MM/DD/YYYY" maxlength="10" pattern="(?:0[1-9]|1[0-2])/(?:0[1-9]|[12][0-9]|3[01])/[0-9]{4}" aria-describedby="order-date-format" /><small id="order-date-format" class="field-hint">MM/DD/YYYY</small></label>
             <label class="order-notes"><span>Theme, wording, colors, or notes <small>Optional</small></span><textarea id="order-notes" rows="4" placeholder="Tell us what you would like to create"></textarea></label>
           </div>
           <footer class="order-footer">

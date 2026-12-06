@@ -523,6 +523,7 @@ h2 { font-size: clamp(36px, 4vw, 52px); line-height: 1; }
 .order-contact input:focus,
 .order-contact textarea:focus { outline: 3px solid rgba(242, 140, 130, .28); border-color: var(--brand-coral); }
 .order-contact small { color: var(--muted); font-size: 9px; font-weight: 500; }
+.order-contact .field-hint { display: block; margin: 6px 2px 0; letter-spacing: .06em; }
 .order-divider { display: flex; align-items: center; gap: 14px; margin: 34px 0 22px; color: var(--brand-coral); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .order-divider::after { flex: 1; height: 1px; background: var(--line); content: ""; }
 .order-footer {
